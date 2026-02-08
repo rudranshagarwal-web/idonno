@@ -1,0 +1,279 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Will You Be My Valentine?</title><link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+height:100vh;
+font-family:'Inter',sans-serif;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ffd6e0,#ffeef5,#e6f0ff);
+}
+
+/* CINEMATIC INTRO WITH TYPING */
+#intro{
+position:fixed;
+inset:0;
+background:linear-gradient(135deg,#fff0f6,#ffe4ec);
+color:#a4133c;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:1.9rem;
+font-family:'Great Vibes',cursive;
+letter-spacing:1px;
+text-align:center;
+z-index:999;
+padding:40px;
+}
+
+.cursor{
+display:inline-block;
+width:3px;
+background:#a4133c;
+margin-left:6px;
+animation:blink 1s infinite;
+}
+
+@keyframes blink{
+0%,50%,100%{opacity:1}
+25%,75%{opacity:0}
+}
+
+.fadeOut{
+animation:fadeOut 1.5s forwards;
+}
+
+@keyframes fadeOut{to{opacity:0;visibility:hidden}}
+
+.container{
+width:92%;
+max-width:420px;
+text-align:center;
+padding:35px 25px 45px;
+border-radius:30px;
+background:rgba(255,255,255,0.65);
+backdrop-filter:blur(10px);
+box-shadow:0 15px 40px rgba(0,0,0,0.12);
+position:relative;
+opacity:0;
+}
+
+.show{
+animation:fadeIn 1.5s forwards;
+}
+
+@keyframes fadeIn{to{opacity:1}}
+
+h1{
+font-family:'Great Vibes',cursive;
+color:#a4133c;
+font-size:2.8rem;
+font-weight:400; /* remove bold */
+line-height:1.3;
+}
+
+.subtitle{
+color:#7a3b52;
+margin-top:14px;
+margin-bottom:28px;
+font-size:1.05rem;
+font-weight:400;
+}
+
+button{
+border:none;
+border-radius:100px;
+padding:16px 28px;
+font-size:1.05rem;
+cursor:pointer;
+transition:.25s;
+font-weight:500;
+}
+
+#yesBtn{
+background:linear-gradient(45deg,#ff8fab,#ffb3c6);
+color:#6a1b35;
+width:100%;
+box-shadow:0 8px 25px rgba(255,143,171,0.45);
+animation:glowPulse 1.8s infinite alternate;
+}
+
+@keyframes glowPulse{
+from{box-shadow:0 0 8px #ffd1dc}
+ to{box-shadow:0 0 20px #ff8fab}
+}
+
+#noBtn{
+position:fixed;
+background:#6c757d;
+color:white;
+padding:14px 24px;
+z-index:10;
+border-radius:100px;
+}
+
+.success{
+color:#a4133c;
+font-family:'Great Vibes';
+font-size:2.7rem;
+font-weight:400;
+animation:pop .6s ease;
+}
+
+@keyframes pop{
+0%{transform:scale(.4);opacity:0}
+100%{transform:scale(1);opacity:1}
+}
+
+.heart{
+position:absolute;
+font-size:18px;
+animation:float linear infinite;
+opacity:.75;
+}
+
+@keyframes float{
+from{transform:translateY(100vh)}
+ to{transform:translateY(-10vh)}
+}
+
+.firework{
+position:fixed;
+width:6px;
+height:6px;
+border-radius:50%;
+}
+
+</style></head>
+<body><div id="intro">
+<span id="typing"></span><span class="cursor"></span>
+</div><div class="container" id="container">
+<h1>Will You Be My Valentine? 💖</h1>
+<div class="subtitle" id="subtitle">Choose carefully… my happiness depends on it 🥺</div>
+<button id="yesBtn">Yessssss</button>
+</div><button id="noBtn">No 😭</button>
+
+<script>
+const typingText="There's something I got to tell youuu .....";
+const typingEl=document.getElementById('typing');
+const intro=document.getElementById('intro');
+const container=document.getElementById('container');
+
+let i=0;
+
+function type(){
+if(i<typingText.length){
+typingEl.textContent+=typingText.charAt(i);
+i++;
+setTimeout(type,45);
+}else{
+setTimeout(()=>{
+intro.classList.add('fadeOut');
+container.classList.add('show');
+},900);
+}
+}
+
+setTimeout(type,600);
+
+const yesBtn=document.getElementById('yesBtn');
+const noBtn=document.getElementById('noBtn');
+const subtitle=document.getElementById('subtitle');
+
+let yesScale=1;
+
+function teleportNo(){
+const btnWidth=noBtn.offsetWidth;
+const btnHeight=noBtn.offsetHeight;
+const maxX=window.innerWidth-btnWidth-10;
+const maxY=window.innerHeight-btnHeight-10;
+
+noBtn.style.left=Math.random()*maxX+'px';
+noBtn.style.top=Math.random()*maxY+'px';
+
+yesScale+=0.08;
+yesBtn.style.transform=`scale(${yesScale})`;
+}
+
+['mouseenter','touchstart','mousedown'].forEach(evt=>{
+noBtn.addEventListener(evt,(e)=>{
+e.preventDefault();
+teleportNo();
+});
+});
+
+const dramaTexts=[
+"Nopee, Try Again!🥺",
+"That button seems broken… try YES 😌",
+"Why would you even press that?",
+"You are destined to press yessss",
+];
+
+let t=0;
+setInterval(()=>{
+subtitle.textContent=dramaTexts[t%dramaTexts.length];
+t++;
+},2200);
+
+function createHearts(count){
+for(let i=0;i<count;i++){
+const heart=document.createElement('div');
+heart.className='heart';
+heart.innerHTML=['💖','💘','💝','💗'][Math.floor(Math.random()*4)];
+heart.style.left=Math.random()*100+'vw';
+heart.style.fontSize=(Math.random()*22+14)+'px';
+heart.style.animationDuration=(Math.random()*6+6)+'s';
+document.body.appendChild(heart);
+}
+}
+
+setInterval(()=>createHearts(3),1400);
+
+function launchFireworks(){
+for(let i=0;i<100;i++){
+const fw=document.createElement('div');
+fw.className='firework';
+
+const colors=['#ff8fab','#ffc2d1','#ffe5ec','#bde0fe','#cdb4db'];
+fw.style.background=colors[Math.floor(Math.random()*colors.length)];
+
+fw.style.left=window.innerWidth/2+'px';
+fw.style.top=window.innerHeight/2+'px';
+
+const angle=Math.random()*360;
+const distance=Math.random()*320+40;
+
+fw.animate([
+{transform:'translate(0,0)',opacity:1},
+{transform:`translate(${Math.cos(angle)*distance}px, ${Math.sin(angle)*distance}px)`,opacity:0}
+],{
+duration:1400,
+easing:'ease-out'
+});
+
+setTimeout(()=>fw.remove(),1400);
+
+document.body.appendChild(fw);
+}
+}
+
+yesBtn.addEventListener('click',()=>{
+container.innerHTML=`<div class="success">Yayyyyyyyyyy!!! <br>Thank you for being the reason behind my smiles, my excitement, and the little happiness I carry every day.
+I can't wait to create the sweetest memories with you.❤️</div>`;
+noBtn.style.display='none';
+document.body.style.background="linear-gradient(135deg,#ffd6e0,#fff0f6)";
+createHearts(40);
+launchFireworks();
+setTimeout(launchFireworks,500);
+setTimeout(launchFireworks,1000);
+});
+
+teleportNo();
+</script></body>
+</html>
